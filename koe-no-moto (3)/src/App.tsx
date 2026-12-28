@@ -1,3 +1,4 @@
+import cat from "./assets/cat.jpg";
 import { useCallback, useEffect, useState } from "react";
 import { analyzeRecording, type Analysis } from "./audio/analyze";
 import { cutClips } from "./audio/clips";
@@ -27,6 +28,12 @@ const STEPS: readonly { id: Step; label: string }[] = [
   { id: "talk", label: "会話" },
 ];
 const MESSAGE_MILLISECONDS = 5000;
+
+/** 一覧へ行った回数だけを数える */
+function countMore() {
+  const va = (window as { va?: (event: string, data: object) => void }).va;
+  va?.("pageview", { route: "/more", path: "/more" });
+}
 
 export function App() {
   /** null は端末から読み込み中。 */
@@ -209,6 +216,19 @@ export function App() {
           />
         )}
       </main>
+
+      {step === "talk" && !syllableVoice && (
+        <a
+          className="more"
+          href="https://app-lab-tau.vercel.app/?from=koe-no-moto"
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={countMore}
+        >
+          <img src={cat} alt="" width={40} height={40} />
+          ほかのアプリを見る
+        </a>
+      )}
 
       <footer>音声は外部に送信されません。録音もボイスも、この端末の中だけに保存されます。</footer>
 
